@@ -143,7 +143,11 @@ def get_sophisticated_name(
     segments                = list(filter(None, segments))
     return '.'.join(segments)
 
-
+def get_unused_port() -> int: # TODO optional preference port
+    """Ask the OS for a free port."""
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(('127.0.0.1', 0))
+        return s.getsockname()[1]
 
 
 
